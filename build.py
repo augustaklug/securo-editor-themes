@@ -269,7 +269,7 @@ def manifest() -> dict:
             }
         )
     return {
-        "id": "augustaklug/editor-themes",
+        "id": "augustaklug/securo-editor-themes",
         "name": {"en": "Editor themes", "pt-BR": "Temas de editor"},
         "description": {
             "en": "Thirteen looks borrowed from code editors, each in light and dark: GitHub, VS Code, One, Nord, Solarized, Rosé Pine, Everforest, Catppuccin, Gruvbox, Night Owl, Tokyo Night, Dracula and Monokai.",
