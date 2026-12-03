@@ -2,7 +2,7 @@
 
 The contrast checks repeat Securo's own (backend/app/plugins/manifest.py) and
 add the pairs this plugin promises beyond them, and check that every color
-that differs from its theme's original is listed in the README. The last test runs Securo's
+that differs from its theme's original is listed in DETALHES.md. The last test runs Securo's
 validator itself and needs a backend checkout with its dependencies:
 SECURO_BACKEND=/path/to/securo/backend. It is skipped otherwise.
 """
@@ -98,7 +98,7 @@ def test_securo_accepts_the_manifest():
     assert len(parsed.contributes.themes) == len(THEMES)
 
 
-def test_the_readme_lists_every_adjusted_color():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    missing = [row for row in build.adjustments() if f"| {row[0]} | {row[1]} | {row[2]} | `{row[3]}` | `{row[4]}` |" not in readme]
+def test_the_details_list_every_adjusted_color():
+    details = (ROOT / "DETALHES.md").read_text(encoding="utf-8")
+    missing = [row for row in build.adjustments() if f"| {row[0]} | {row[1]} | {row[2]} | `{row[3]}` | `{row[4]}` |" not in details]
     assert not missing

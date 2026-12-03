@@ -4,7 +4,7 @@ PALETTES holds the colors as their authors published them. Securo asks more
 of a theme than an editor does (text at 4.5:1, see READABLE_PAIRS in its
 backend), so `theme_colors` moves a color's lightness, keeping its hue and
 chroma, wherever the original doesn't reach that. `adjustments()` lists every
-color that moved, and running this file rewrites the README's table of them.
+color that moved, and running this file rewrites the table of them in DETALHES.md.
 
 Run `python build.py` after changing a palette; tests/test_manifest.py fails
 if the manifest on disk is not what this file writes.
@@ -313,14 +313,14 @@ def adjustments_table() -> str:
     return "\n".join(rows)
 
 
-def readme_with_table(readme: str) -> str:
-    """The README with the table between its two markers replaced by the current one."""
-    head, rest = readme.split(START)
+def details_with_table(details: str) -> str:
+    """DETALHES.md with the table between its two markers replaced by the current one."""
+    head, rest = details.split(START)
     return f"{head}{START}\n{adjustments_table()}\n{END}{rest.split(END)[1]}"
 
 
 if __name__ == "__main__":
     (ROOT / "securo-plugin.json").write_text(rendered(), encoding="utf-8", newline="\n")
-    readme = ROOT / "README.md"
-    readme.write_text(readme_with_table(readme.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    details = ROOT / "DETALHES.md"
+    details.write_text(details_with_table(details.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     print(f"securo-plugin.json: {len(PALETTES)} themes, {len(adjustments())} colors adjusted")
