@@ -175,6 +175,47 @@ PALETTES: dict[str, dict] = {
                      pri="#CBA6F7", pfg="#181825", inc="#A6E3A1", exp="#F38BA8",
                      ch=["#CBA6F7", "#FAB387", "#94E2D5", "#F5C2E7", "#89B4FA", "#F9E2AF", "#A6E3A1", "#F38BA8", "#74C7EC", "#B4BEFE", "#EBA0AC", "#89DCEB"]),
     },
+    # Rosé Pine: Dawn and Moon (github.com/rose-pine/palette 4.0.1; borders are its "highlight med").
+    "rose-pine": {
+        "name": "Rosé Pine", "variants": ("Dawn", "Moon"),
+        "light": dict(bg="#FAF4ED", card="#FFFAF3", fg="#464261", muted="#F2E9E1", mfg="#797593", border="#DFDAD9",
+                      pri="#907AA9", pfg="#FFFFFF", inc="#56949F", exp="#B4637A",
+                      ch=["#907AA9", "#EA9D34", "#56949F", "#B4637A", "#286983", "#D7827E"]),
+        "dark": dict(bg="#232136", card="#2A273F", fg="#E0DEF4", muted="#393552", mfg="#908CAA", border="#44415A",
+                     pri="#C4A7E7", pfg="#232136", inc="#9CCFD8", exp="#EB6F92",
+                     ch=["#C4A7E7", "#F6C177", "#9CCFD8", "#EB6F92", "#3E8FB0", "#EA9A97"]),
+    },
+    # Everforest by sainnhe, medium contrast (palette.md).
+    "everforest": {
+        "name": "Everforest", "variants": ("Light", "Dark"),
+        "light": dict(bg="#EFEBD4", card="#FDF6E3", fg="#5C6A72", muted="#E6E2CC", mfg="#829181", border="#E0DCC7",
+                      pri="#35A77C", pfg="#FFFFFF", inc="#8DA101", exp="#F85552",
+                      ch=["#35A77C", "#F57D26", "#DF69BA", "#3A94C5", "#DFA000", "#F85552", "#8DA101"]),
+        "dark": dict(bg="#232A2E", card="#2D353B", fg="#D3C6AA", muted="#343F44", mfg="#859289", border="#475258",
+                     pri="#83C092", pfg="#232A2E", inc="#A7C080", exp="#E67E80",
+                     ch=["#83C092", "#E69875", "#D699B6", "#7FBBB3", "#DBBC7F", "#E67E80", "#A7C080"]),
+    },
+    # Visual Studio Code's default Light+ and Dark+ (microsoft/vscode, extensions/theme-defaults and the
+    # workbench's color registry). Dark+'s secondary text is its foreground at 70%, blended here.
+    "vscode": {
+        "name": "VS Code", "variants": ("Light+", "Dark+"),
+        "light": dict(bg="#F3F3F3", card="#FFFFFF", fg="#000000", muted="#E5EBF1", mfg="#717171", border="#D4D4D4",
+                      pri="#007ACC", pfg="#FFFFFF", inc="#008000", exp="#A31515",
+                      ch=["#007ACC", "#AF00DB", "#795E26", "#267F99", "#A31515", "#008000", "#0000FF", "#098658", "#811F3F", "#001080"]),
+        "dark": dict(bg="#252526", card="#1E1E1E", fg="#D4D4D4", muted="#333333", mfg="#9A9A9A", border="#444444",
+                     pri="#007ACC", pfg="#FFFFFF", inc="#6A9955", exp="#F14C4C",
+                     ch=["#007ACC", "#CE9178", "#C586C0", "#4EC9B0", "#DCDCAA", "#569CD6", "#D16969", "#B5CEA8", "#9CDCFE", "#6A9955"]),
+    },
+    # Night Owl and Light Owl by Sarah Drasner (sdras/night-owl-vscode-theme).
+    "night-owl": {
+        "name": "Night Owl", "variants": ("Light Owl", "Night Owl"),
+        "light": dict(bg="#F0F0F0", card="#FBFBFB", fg="#403F53", muted="#E0E0E0", mfg="#989FB1", border="#D9D9D9",
+                      pri="#2AA298", pfg="#FFFFFF", inc="#08916A", exp="#DE3D3B",
+                      ch=["#2AA298", "#994CC3", "#4876D6", "#C96765", "#AA0982", "#0C969B", "#BC5454", "#E0AF02", "#288ED7", "#D6438A"]),
+        "dark": dict(bg="#010E1A", card="#011627", fg="#D6DEEB", muted="#1D3B53", mfg="#637777", border="#122D42",
+                     pri="#82AAFF", pfg="#011627", inc="#22DA6E", exp="#EF5350",
+                     ch=["#82AAFF", "#ECC48D", "#C792EA", "#7FDBCA", "#F78C6C", "#C5E478", "#FF5874", "#FFCB8B", "#21C7A8", "#7E57C2"]),
+    },
 }
 
 
@@ -231,10 +272,10 @@ def manifest() -> dict:
         "id": "augustaklug/editor-themes",
         "name": {"en": "Editor themes", "pt-BR": "Temas de editor"},
         "description": {
-            "en": "Looks borrowed from code editors: GitHub, One, Monokai, Solarized, Dracula, Nord, Gruvbox, Tokyo Night and Catppuccin, each in light and dark.",
-            "pt-BR": "Aparências emprestadas de editores de código: GitHub, One, Monokai, Solarized, Dracula, Nord, Gruvbox, Tokyo Night e Catppuccin, cada uma em claro e escuro.",
+            "en": "Thirteen looks borrowed from code editors, each in light and dark: GitHub, VS Code, One, Nord, Solarized, Rosé Pine, Everforest, Catppuccin, Gruvbox, Night Owl, Tokyo Night, Dracula and Monokai.",
+            "pt-BR": "Treze aparências emprestadas de editores de código, cada uma em claro e escuro: GitHub, VS Code, One, Nord, Solarized, Rosé Pine, Everforest, Catppuccin, Gruvbox, Night Owl, Tokyo Night, Dracula e Monokai.",
         },
-        "version": "0.1.0",
+        "version": "0.2.0",
         "repository": "https://github.com/augustaklug/securo-editor-themes",
         "license": "AGPL-3.0-only",
         "min_securo_version": "0.24.0",
